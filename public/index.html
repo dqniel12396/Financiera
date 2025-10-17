@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administración Bancaria</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Panel de Administración Bancaria</h1>
+
+        <!-- Sección de selección de cliente -->
+        <div id="clientes">
+            <h2>Selecciona un Cliente</h2>
+            <select id="cliente-selector">
+                <option value="0">Seleccionar Cliente</option>
+                <!-- Los clientes se cargarán aquí dinámicamente desde la base de datos -->
+            </select>
+            <button id="ver-detalles">Ver Detalles</button>
+        </div>
+
+        <hr>
+
+        <!-- Información del cliente seleccionado -->
+        <div id="cliente-info">
+            <h2>Información del Cliente</h2>
+            <p><strong>Nombre:</strong> <span id="cliente-nombre">--</span></p>
+            <p><strong>Documento:</strong> <span id="cliente-doc">--</span></p>
+            <p><strong>Email:</strong> <span id="cliente-email">--</span></p>
+            <p><strong>Saldo Actual:</strong> $<span id="cliente-saldo">--</span></p>
+        </div>
+
+        <hr>
+
+        <!-- Transacciones del cliente seleccionado -->
+        <div id="transacciones">
+            <h2>Transacciones</h2>
+            <table id="transacciones-table">
+                <tr>
+                    <th>Fecha</th>
+                    <th>Descripción</th>
+                    <th>Monto</th>
+                    <th>Acción</th>
+                </tr>
+                <!-- Las transacciones se cargarán dinámicamente -->
+            </table>
+            <button id="eliminar-transaccion">Eliminar Última Transacción</button>
+        </div>
+
+        <hr>
+
+        <!-- Formularios de Gestión de Cliente -->
+        <div id="gestion-cliente">
+            <h2>Gestionar Información del Cliente</h2>
+            <form id="update-form">
+                <label for="nuevo-nombre">Nuevo Nombre:</label>
+                <input type="text" id="nuevo-nombre" placeholder="Introduce nuevo nombre">
+
+                <label for="nuevo-email">Nuevo Email:</label>
+                <input type="email" id="nuevo-email" placeholder="Introduce nuevo email">
+
+                <button type="submit">Actualizar Información</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

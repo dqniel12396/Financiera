@@ -1,0 +1,90 @@
+-- NIVEL_MORA
+CREATE TABLE nivel_mora (
+    nivel_mora_id SERIAL PRIMARY KEY,
+    descripcion VARCHAR(100),
+    porcentaje_sancion DECIMAL(5, 2)
+);
+
+-- CLIENTE
+CREATE TABLE cliente (
+    cliente_id SERIAL PRIMARY KEY,
+    primer_nombre VARCHAR(50) NOT NULL,
+    segundo_nombre VARCHAR(50),
+    primer_apellido VARCHAR(50) NOT NULL,
+    segundo_apellido VARCHAR(50),
+    tipo_doc VARCHAR(10),
+    num_doc VARCHAR(15),
+    email VARCHAR(150),
+    telefono VARCHAR(15),
+    direccion TEXT,
+    ciudad VARCHAR(50),
+    estado VARCHAR(50)
+);
+
+
+-- PRESTAMO
+CREATE TABLE prestamo (
+    prestamo_id SERIAL PRIMARY KEY,
+    cliente_id INT REFERENCES cliente(cliente_id),
+    codeudor_id INT REFERENCES cliente(cliente_id),
+    monto DECIMAL(10, 2),
+    tasa_interes_anual DECIMAL(5, 2),
+    tipo_tasa VARCHAR(50),
+    plazo_meses INT,
+    fecha_desembolso DATE,
+    periodicidad VARCHAR(50),
+    valor_cuota_prog DECIMAL(10, 2),
+    estado VARCHAR(50),
+    saldo_capital DECIMAL(10, 2),
+    saldo_interes DECIMAL(10, 2),
+    dias_mora INT,
+    nivel_mora_id INT REFERENCES nivel_mora(nivel_mora_id)  -- Esta línea ahora debería funcionar
+);
+
+
+
+-- PAGO
+CREATE TABLE pago (
+    pago_id SERIAL PRIMARY KEY,
+    prestamo_id INT REFERENCES prestamo(prestamo_id),
+    fecha_pago DATE,
+    valor_total DECIMAL(10, 2),
+    valor_capital DECIMAL(10, 2),
+    valor_int_corriente DECIMAL(10, 2),
+    valor_int_mora DECIMAL(10, 2),
+    valor_sancion DECIMAL(10, 2),
+    nro_cuota_ref INT,
+    metodo_pago VARCHAR(50),
+    referencia VARCHAR(100)
+);
+
+-- CALENDARIO_CUOTA
+CREATE TABLE calendario_cuota (
+    cuota_id SERIAL PRIMARY KEY,
+    prestamo_id INT REFERENCES prestamo(prestamo_id),
+    nro_cuota INT,
+    fecha_programada DATE,
+    valor_cuota DECIMAL(10, 2),
+    capital_prog DECIMAL(10, 2),
+    interes_prog DECIMAL(10, 2),
+    saldo_prog DECIMAL(10, 2),
+    estado VARCHAR(50),
+    fecha_pago_efectiva DATE
+);
+
+-- CERT_TRIBUTARIO
+CREATE TABLE cert_tributario (
+    cert_id SERIAL PRIMARY KEY,
+    cliente_id INT REFERENCES cliente(cliente_id),
+    monto_deuda DECIMAL(10, 2),
+    fecha_emision DATE,
+    fecha_vencimiento DATE
+);
+
+-- PAZ_Y_SALVO
+CREATE TABLE paz_y_salvo (
+    paz_id SERIAL PRIMARY KEY,
+    cliente_id INT REFERENCES cliente(cliente_id),
+    fecha_pago DATE,
+    monto_pagado DECIMAL(10, 2)
+);
